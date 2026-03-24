@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AQI Predictor Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="contact-box">
+    <h2 style="text-align: center; color: #333;">Air Quality Index Prediction</h2>
+    
+    <form action="{{ url_for('predict')}}" method="post" class="grid-container">
+        <div class="input-group">
+            <label>Average Temperature</label>
+            <input type="text" name="T" placeholder="10 - 45 °C" required>
+        </div>
+        <div class="input-group">
+            <label>Max Temperature</label>
+            <input type="text" name="TM" placeholder="e.g. 32.5" required>
+        </div>
+
+        <div class="input-group">
+            <label>Min Temperature</label>
+            <input type="text" name="Tm" placeholder="e.g. 18.0" required>
+        </div>
+        <div class="input-group">
+            <label>Sea Level Pressure</label>
+            <input type="text" name="SLP" placeholder="990 - 1030 hPa" required>
+        </div>
+
+        <div class="input-group">
+            <label>Humidity</label>
+            <input type="text" name="H" placeholder="10% - 100%" required>
+        </div>
+        <div class="input-group">
+            <label>Visibility</label>
+            <input type="text" name="VV" placeholder="0 - 10 km" required>
+        </div>
+
+        <div class="input-group">
+            <label>Avg Wind Speed</label>
+            <input type="text" name="V" placeholder="0 - 30 km/h" required>
+        </div>
+        <div class="input-group">
+            <label>Max Wind Speed</label>
+            <input type="text" name="VM" placeholder="e.g. 20.1" required>
+        </div>
+
+        <button type="submit" class="btn-predict">PREDICT AIR QUALITY</button>
+
+    </form>
+</div>
+{% if prediction_text %}
+<div class="modal-overlay" id="resultModal">
+    <div class="modal-content">
+        <p>Air Quality Prediction Result:</p>
+        <h2>{{ prediction_text }}</h2> <button class="close-btn" onclick="document.getElementById('resultModal').style.display='none'">OK</button>
+    </div>
+</div>
+{% endif %}
+</body>
+</html>
+
